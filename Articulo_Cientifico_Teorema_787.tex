@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Obstrucci\'on local m\'odulo $5$ en el sistema acoplado $m_G = 153$ (\texttt{cinco\_dvd\_a\_en\_153})}\\[0.5em]
+{\large Teorema \#787 del \'Indice Maestro de MILO (\texttt{cinco\_dvd\_a\_en\_153})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos con las ocho sumas m\'agicas iguales, la Secci\'on 8.43 del Nivel 3 ($N_3$) analiza el sistema acoplado correspondiente a $N_* = 25$, $m_G = 153$, donde las variables enteras $(g, b, K_A, F, a)$ satisfacen $g^2 = F^2 + 16a^2$, $b^2 = F^2 - 34a^2$ y $K_A^2 = 16F^2 + 306a^2$. El Teorema \#787 del \'Indice Maestro de MILO (\texttt{cinco\_dvd\_a\_en\_153}) demuestra incondicionalmente en Lean 4.36.0 + Mathlib que si $5 \nmid F$, $5 \nmid g$ y $g^2 = F^2 + 16a^2$, entonces necesariamente $5 \mid a$. Se acompa\~na de cuatro motores estructurales que establecen la clasificaci\'on completa de cuadrados no nulos en $\Z/5\Z$, la congruencia reforzada $25 \mid (g - F)(g + F)$, la necesidad estricta de ambas hip\'otesis de coprimalidad mediante contraejemplos enteros exactos ($(5, 3, 1)$ y $(13, 5, 3)$), y un testigo positivo no trivial ($(29, 21, 5)$), todo auditado independientemente con SymPy.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados, Nivel 3 ($N_3$), sistema $m_G = 153$, obstrucci\'on local m\'odulo $5$, residuos cuadr\'aticos, Lean 4.36.0, Mathlib.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema del cuadrado m\'agico $3\times 3$ de cuadrados perfectos exige determinar si existen nueve enteros estrictamente positivos y distintos cuyos cuadrados ($+z^2 > 0$, $z \in \Z_{>0}$), dispuestos en una matriz $3\times 3$ primitiva, igualen las ocho sumas m\'agicas (tres filas, tres columnas y dos diagonales). La teor\'ia cl\'asica y reciente —Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2024}— vincula el problema con curvas el\'ipticas, descensos diof\'anticos y aritm\'etica gaussiana.
+
+En el programa MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados formalmente. En el Nivel 3 ($N_3$), la Secci\'on 8.43 (\path{FORMAL_N3/Sistema153_8_43.lean}) estudia el sistema acoplado de $N_* = 25$, $m_G = 153$ con $a = \tilde{u}/4 \ne 0$ y $b = L_A/3$:
+\[
+g^2 = F^2 + 16a^2, \qquad b^2 = F^2 - 34a^2, \qquad K_A^2 = 16F^2 + 306a^2.
+\]
+Antes del descenso infinito de Fermat sobre la cu\'artica asociada, la Secci\'on 8.43 establece una cascada de obstrucciones locales exactas sobre el par\'ametro $a$: $8 \mid a$ (y $4 \mid K_A$), $3 \mid a$, $5 \mid a$ y $7 \mid a$. El presente trabajo formaliza y analiza el Teorema \#787 del \'Indice Maestro de MILO (\texttt{cinco\_dvd\_a\_en\_153}), correspondiente a la obstrucci\'on local en el primo $p = 5$.
+
+\medskip
+\noindent\textbf{Enunciado formal (Teorema \#787 de MILO, \texttt{cinco\_dvd\_a\_en\_153}).}
+\emph{Para cualesquiera enteros $g, F, a \in \Z$ tales que $5 \nmid F$, $5 \nmid g$ y $g^2 = F^2 + 16a^2$, se cumple necesariamente}
+\[
+5 \mid a, \qquad \text{y en consecuencia (Motor 2)} \qquad 25 \mid (g - F)(g + F).
+\]
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Este resultado demuestra incondicionalmente la divisibilidad forzosa $5 \mid a$ (y la congruencia $g^2 \equiv F^2 \pmod{25}$) a partir de la sola ecuaci\'on $g^2 = F^2 + 16a^2$ bajo $5 \nmid F$ y $5 \nmid g$. No cierra por s\'i solo el sistema completo de la Secci\'on 8.43, el cierre global de $N_3$ ni el problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$.
+
+\section{Reducci\'on m\'odulo $5$ y motores estructurales}
+
+En el cuerpo finito $\Z/5\Z$, el coeficiente $16$ satisface $16 = 3 \cdot 5 + 1 \equiv 1 \pmod 5$. Por tanto, proyectar la ecuaci\'on entera $g^2 = F^2 + 16a^2$ a $\Z/5\Z$ entrega la ecuaci\'on pitag\'orica elemental
+\[
+\bar{g}^2 = \bar{F}^2 + \bar{a}^2 \qquad \text{en } \Z/5\Z.
+\]
+Los cuadrados de $\Z/5\Z$ son exactamente $\{0, 1, 4\}$: concretamente, $0^2 = 0$, $(\pm 1)^2 = 1$ y $(\pm 2)^2 = 4$. De este modo, todo elemento no nulo $x \in (\Z/5\Z)^\times$ verifica $x^2 \in \{1, 4\}$. Si simult\'aneamente $\bar{g} \ne 0$, $\bar{F} \ne 0$ y $\bar{a} \ne 0$, entonces $\bar{F}^2, \bar{a}^2 \in \{1, 4\}$, lo que produce solo tres sumas posibles en $\Z/5\Z$:
+\[
+1 + 1 = 2, \qquad 1 + 4 = 0, \qquad 4 + 4 = 3.
+\]
+Ninguna de las tres sumas $\{0, 2, 3\}$ pertenece al conjunto $\{1, 4\}$ de los cuadrados no nulos m\'odulo $5$. Esta contradicci\'on fuerza $\bar{a} = 0$, es decir, $5 \mid a$.
+
+El archivo \path{Teorema787CincoDvdAVerificado.lean} complementa el Teorema \#787 con cuatro motores estructurales:
+\begin{itemize}
+\item \textbf{Motor 1 (\texttt{motor1\_cuadrados\_no\_nulos\_mod5}).} Certifica en $\Z/5\Z$ tanto la clasificaci\'on $\forall x \ne 0,\, x^2 = 1 \lor x^2 = 4$ como la obstrucci\'on pitag\'orica $\forall x, y, z \in \Z/5\Z,\, x \ne 0 \to y \ne 0 \to x^2 = y^2 + z^2 \to z = 0$.
+\item \textbf{Motor 2 (\texttt{motor2\_congruencia\_mod25}).} Al sustituir $a = 5k$ en $g^2 - F^2 = 16a^2$, obtiene $g^2 - F^2 = 400k^2 = 25 \cdot (16k^2)$, certificando $25 \mid (g - F)(g + F)$.
+\item \textbf{Motor 3 (\texttt{motor3\_necesidad\_hipotesis}).} Demuestra que ninguna de las dos hip\'otesis de coprimalidad puede omitirse: $(g, F, a) = (5, 3, 1)$ cumple $5^2 = 3^2 + 16 \cdot 1^2$ con $5 \nmid F$ pero $5 \mid g$ y $5 \nmid a$; $(g, F, a) = (13, 5, 3)$ cumple $13^2 = 5^2 + 16 \cdot 3^2$ con $5 \nmid g$ pero $5 \mid F$ y $5 \nmid a$.
+\item \textbf{Motor 4 (\texttt{motor4\_testigo\_positivo\_no\_trivial}).} Certifica el testigo positivo $(g, F, a) = (29, 21, 5)$, donde $29^2 = 841 = 441 + 400 = 21^2 + 16 \cdot 5^2$, $5 \nmid 21$, $5 \nmid 29$, $5 \mid 5$ y $(29 - 21)(29 + 21) = 8 \cdot 50 = 400 = 25 \cdot 16$.
+\end{itemize}
+
+\section{Auditor\'ia completa en $\mathbb{Z}/5\mathbb{Z}$, cascada local en $m_G = 153$ y testigos}
+
+La auditor\'ia exhaustiva en SymPy sobre las $5^3 = 125$ ternas $(\bar{g}, \bar{F}, \bar{a}) \in (\Z/5\Z)^3$ muestra exactamente $25$ soluciones de $\bar{g}^2 = \bar{F}^2 + 16\bar{a}^2$:
+\begin{enumerate}
+\item la soluci\'on nula $(0, 0, 0)$ ($1$ terna);
+\item $8$ ternas con $\bar{g} = 0$ y $\bar{F}, \bar{a} \ne 0$, correspondientes a $\bar{F}^2 + \bar{a}^2 \equiv 1 + 4 \equiv 0 \pmod 5$ (por ejemplo $(\bar{F}, \bar{a}) = (3, 1)$, levantado al contraejemplo entero $(5, 3, 1)$);
+\item $8$ ternas con $\bar{F} = 0$ y $\bar{g}, \bar{a} \ne 0$, correspondientes a $\bar{g} \equiv \pm \bar{a} \pmod 5$ (por ejemplo $(\bar{g}, \bar{a}) = (3, 3)$, levantado al contraejemplo entero $(13, 5, 3)$);
+\item $8$ ternas con $\bar{g} \ne 0$ y $\bar{F} \ne 0$, todas con $\bar{a} = 0$ y $\bar{g} \equiv \pm \bar{F} \pmod 5$:
+\[
+(\bar{g}, \bar{F}, \bar{a}) \in \{(1,1,0),(1,4,0),(2,2,0),(2,3,0),(3,2,0),(3,3,0),(4,1,0),(4,4,0)\}.
+\]
+\end{enumerate}
+
+Desde el punto de vista estructural dentro de la Secci\'on 8.43 (\path{FORMAL_N3/Sistema153_8_43.lean}), el Teorema \#787 aporta el factor primo $5$ en la cascada de obstrucciones locales sobre $a$:
+\[
+8 \mid a \quad (\text{y } 4 \mid K_A), \qquad 3 \mid a, \qquad 5 \mid a, \qquad 7 \mid a.
+\]
+Como los m\'odulos $8, 3, 5, 7$ son coprimos dos a dos, la combinaci\'on de estas cuatro obstrucciones locales impone $840 \mid a$ antes siquiera de invocar la parametrizaci\'on pitag\'orica de $g^2 = F^2 + (4a)^2$ o el descenso infinito de Fermat sobre la cu\'artica $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$. Adem\'as, la condici\'on $5 \mid a$ refuerza inmediatamente la congruencia entre $g$ y $F$: sustituyendo $a = 5k$ en $g^2 - F^2 = 16a^2$ se obtiene $(g - F)(g + F) = 400k^2$, luego $25 \mid (g - F)(g + F)$. Como $5 \nmid F$, no pueden ser ambos factores m\'ultiplos de $5$ (su diferencia es $2F$), por lo cual necesariamente $g \equiv \pm F \pmod{25}$.
+
+La Tabla~1 resume los testigos enteros exactos que certifican la necesidad de cada hip\'otesis y la no vacuidad del teorema.
+
+\begin{center}
+\tablacaption{Tabla 1: Testigos enteros exactos y cobertura de hip\'otesis para $g^2 = F^2 + 16a^2$.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrl}
+\hline
+$(g, F, a)$ & $g^2$ & $F^2 + 16a^2$ & $5 \nmid F$ & $5 \nmid g$ & $5 \mid a$ & Rol estructural \\
+\hline
+$(5, 3, 1)$ & $25$ & $9 + 16 = 25$ & S\'i & No & No & Necesidad de $5 \nmid g$ \\
+$(13, 5, 3)$ & $169$ & $25 + 144 = 169$ & No & S\'i & No & Necesidad de $5 \nmid F$ \\
+$(29, 21, 5)$ & $841$ & $441 + 400 = 841$ & S\'i & S\'i & S\'i & Testigo positivo ($400 = 25 \cdot 16$) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+Los m\'odulos \path{Teorema787CincoDvdA.lean} y \path{Teorema787CincoDvdAVerificado.lean} compilan en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) en Lean 4.36.0 + Mathlib con imports focalizados, \texttt{EXIT\_CODE = 0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y solo axiomas est\'andar (Tabla~2).
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.8cm}p{3.8cm}}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{teorema_787_cinco_dvd_a_en_153} & Teorema \#787: $5 \nmid F \to 5 \nmid g \to 5 \mid a$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor1_cuadrados_no_nulos_mod5} & Cuadrados no nulos y obstrucci\'on en $\Z/5\Z$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor2_congruencia_mod25} & Corolario $25 \mid (g - F)(g + F)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor3_necesidad_hipotesis} & Contraejemplos $(5, 3, 1)$ y $(13, 5, 3)$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_testigo_positivo_no_trivial} & Testigo positivo $(29, 21, 5)$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_787} & Conjunci\'on maestra de \#787 y Motores 1--4 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito t\'ecnico (2019).
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, preprint (2023).
+\bibitem{AuelSinger2024} A.~Auel y S.~Singer, \emph{Arithmetic geometry of magic squares of squares}, preprint (2024).
+\bibitem{MILO843} Proyecto MILO, \emph{Secci\'on 8.43 — Sistema $153$}, archivo \path{FORMAL_N3/Sistema153_8_43.lean}, l\'ineas 148--159 (2026).
+\bibitem{Demo787} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#787 de MILO (\texttt{cinco\_dvd\_a\_en\_153})}, documento adjunto \path{Demostracion_Completa_Teorema_787.pdf} (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#787 de MILO (\texttt{cinco\_dvd\_a\_en\_153})}\\[0.5em]
+{\large Divisibilidad forzosa $5 \mid a$ en $g^2 = F^2 + 16a^2$, congruencia m\'odulo $25$ y necesidad de hip\'otesis}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on detallada y autocontenida del Teorema \#787 del \'Indice Maestro de MILO (\texttt{cinco\_dvd\_a\_en\_153}), extra\'ido de \path{FORMAL_N3/Sistema153_8_43.lean} (l\'ineas 148--159), dentro del programa de investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+En la Secci\'on 8.43 del Nivel 3 ($N_3$), la rama $N_* = 25$, $m_G = 153$ con $a = \tilde{u}/4 \ne 0$ y $b = L_A/3$ satisface el sistema acoplado $g^2 = F^2 + 16a^2$, $b^2 = F^2 - 34a^2$ y $K_A^2 = 16F^2 + 306a^2$. Una parte clave del an\'alisis local previo al descenso infinito de Fermat consiste en demostrar que el par\'ametro $a$ acumula factores primos forzosos ($8 \mid a$, $3 \mid a$, $5 \mid a$ y $7 \mid a$). El Teorema \#787 formaliza la obstrucci\'on local m\'odulo $5$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#787 y motores estructurales.}
+Sean $g, F, a \in \Z$. Se demuestran:
+\begin{enumerate}
+\item \textbf{(Teorema \#787, \texttt{cinco\_dvd\_a\_en\_153})} Si $5 \nmid F$, $5 \nmid g$ y $g^2 = F^2 + 16a^2$, entonces $5 \mid a$.
+\item \textbf{(Motor 1)} Todo elemento no nulo $x \in \Z/5\Z$ satisface $x^2 \in \{1, 4\}$, y toda soluci\'on de $x^2 = y^2 + z^2$ en $\Z/5\Z$ con $x \ne 0$ y $y \ne 0$ obliga a $z = 0$.
+\item \textbf{(Motor 2)} Bajo las hip\'otesis del Teorema \#787, se cumple la congruencia reforzada $25 \mid (g - F)(g + F)$, y de hecho $400 \mid (g^2 - F^2)$.
+\item \textbf{(Motor 3)} Las hip\'otesis $5 \nmid g$ y $5 \nmid F$ son individualmente necesarias, probadas por los contraejemplos enteros exactos $(g, F, a) = (5, 3, 1)$ y $(g, F, a) = (13, 5, 3)$.
+\item \textbf{(Motor 4)} El conjunto de soluciones que cumplen las hip\'otesis es no vac\'io: el testigo positivo $(g, F, a) = (29, 21, 5)$ satisface $29^2 = 21^2 + 16 \cdot 5^2$, $5 \nmid 21$, $5 \nmid 29$, $5 \mid 5$ y $25 \mid (29-21)(29+21)$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on establece incondicionalmente $5 \mid a$ y $25 \mid (g^2 - F^2)$ en la ecuaci\'on $g^2 = F^2 + 16a^2$ cuando $5 \nmid F$ y $5 \nmid g$. No cierra por s\'i sola el resto de la Secci\'on 8.43, el cierre global de $N_3$ ni la resoluci\'on del problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Clasificaci\'on completa de cuadrados en $\mathbb{Z}/5\mathbb{Z}$ (Motor 1)}
+
+Calculamos los cuadrados de las cinco clases residuales de $\Z/5\Z = \{0, 1, 2, 3, 4\}$:
+\[
+0^2 \equiv 0, \qquad 1^2 \equiv 1, \qquad 2^2 \equiv 4, \qquad 3^2 = 9 \equiv 4, \qquad 4^2 = 16 \equiv 1 \pmod 5.
+\]
+En consecuencia, el conjunto de residuos cuadr\'aticos m\'odulo $5$ es $\{0, 1, 4\}$, y el conjunto de residuos cuadr\'aticos no nulos es exactamente $\{1, 4\}$. Observemos que el s\'imbolo de Legendre sobre $\Z/5\Z$ particiona $(\Z/5\Z)^\times$ en dos clases de dos elementos cada una: los residuos cuadr\'aticos $\{1, 4\}$ (con $\left(\frac{r}{5}\right) = +1$) y los no residuos cuadr\'aticos $\{2, 3\}$ (con $\left(\frac{r}{5}\right) = -1$).
+
+Consideremos ahora la tabla de sumas $y^2 + z^2 \pmod 5$ para $y^2 \in \{1, 4\}$ y $z^2 \in \{0, 1, 4\}$ (Tabla~1).
+
+\begin{center}
+\tablacaption{Tabla 1: Suma $y^2 + z^2 \pmod 5$ para $y \ne 0$ en $\Z/5\Z$.}
+{\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{rrrrl}
+\hline
+$y^2 \bmod 5$ & $z^2 \bmod 5$ & $(y^2 + z^2) \bmod 5$ & En $\{1, 4\}$ & Conclusi\'on sobre $z$ \\
+\hline
+1 & 0 & 1 & S\'i & Compatible ($z = 0$) \\
+4 & 0 & 4 & S\'i & Compatible ($z = 0$) \\
+1 & 1 & 2 & No & Imposible ($2 \notin \{0, 1, 4\}$) \\
+1 & 4 & 0 & No & Imposible ($x \ne 0 \Rightarrow x^2 \ne 0$) \\
+4 & 1 & 0 & No & Imposible ($x \ne 0 \Rightarrow x^2 \ne 0$) \\
+4 & 4 & 3 & No & Imposible ($3 \notin \{0, 1, 4\}$) \\
+\hline
+\end{tabular}}
+\end{center}
+
+Se observa que las \'unicas dos filas en que $y^2 + z^2$ pertenece a $\{1, 4\}$ tienen $z^2 = 0$, lo que en el cuerpo $\Z/5\Z$ (sin elementos nilpotentes no nulos) obliga a $z = 0$. Queda demostrado el Motor 1.
+
+De forma equivalente, en la ecuaci\'on pitag\'orica proyectiva $x^2 - y^2 = z^2$ sobre el cuerpo finito $\mathbb{F}_5$, los dos elementos no nulos $x^2$ e $y^2$ pertenecen a $\{1, 4\}$; su diferencia $x^2 - y^2$ solo puede tomar los valores $1 - 1 = 0$, $4 - 4 = 0$, $1 - 4 = 2$ o $4 - 1 = 3$. Como ni $2$ ni $3$ son cuadrados en $\mathbb{F}_5$, la \'unica diferencia cuadr\'atica posible es $0$, lo que fuerza simult\'aneamente $z = 0$ y $x^2 = y^2$ (es decir, $x = \pm y$ en $\mathbb{F}_5$).
+
+\section{Paso 2: Demostraci\'on del Teorema \#787}
+
+Sean $g, F, a \in \Z$ con $5 \nmid F$, $5 \nmid g$ y $g^2 = F^2 + 16a^2$. Aplicando el homomorfismo can\'onico de anillos $\pi : \Z \to \Z/5\Z$ a ambos miembros de la igualdad entera, y usando que $\pi$ preserva sumas, productos y potencias, obtenemos:
+\[
+\pi(g)^2 = \pi(F)^2 + \pi(16)\,\pi(a)^2 \qquad \text{en } \Z/5\Z.
+\]
+Dado que $16 = 3 \cdot 5 + 1$, se tiene $\pi(16) = 1$, por lo que la ecuaci\'on se simplifica exactamente a
+\[
+\pi(g)^2 = \pi(F)^2 + \pi(a)^2 \qquad \text{en } \Z/5\Z.
+\]
+Recordemos la caracterizaci\'on elemental de la divisibilidad en $\Z/5\Z$: para todo entero $n \in \Z$,
+\[
+\pi(n) = 0 \iff 5 \mid n.
+\]
+Por consiguiente:
+\begin{itemize}
+\item de la hip\'otesis $5 \nmid F$ se deduce $\pi(F) \ne 0$;
+\item de la hip\'otesis $5 \nmid g$ se deduce $\pi(g) \ne 0$.
+\end{itemize}
+Aplicando el resultado del Paso~1 a la terna $(x, y, z) = (\pi(g), \pi(F), \pi(a)) \in (\Z/5\Z)^3$, las condiciones $x \ne 0$, $y \ne 0$ y $x^2 = y^2 + z^2$ fuerzan inmediatamente $z = \pi(a) = 0$. Aplicando de nuevo la equivalencia $\pi(a) = 0 \iff 5 \mid a$, concluimos incondicionalmente que $5 \mid a$, lo cual completa la demostraci\'on del Teorema \#787.
+
+Observemos adem\'as que la demostraci\'on no depende de las otras dos ecuaciones del sistema $m_G = 153$ ($b^2 = F^2 - 34a^2$ y $K_A^2 = 16F^2 + 306a^2$), sino exclusivamente de la ecuaci\'on pitag\'orica $g^2 = F^2 + (4a)^2$ y de la coprimalidad con $5$ de $F$ y $g$. En t\'erminos cl\'asicos de ternas pitag\'oricas, toda terna $(F, 4a, g)$ con $5 \nmid F$ y $5 \nmid g$ debe tener su cateto par divisible por $5$, y como $\gcd(4, 5) = 1$, el factor $5$ recae necesariamente sobre $a$.
+
+\section{Paso 3: Refuerzo aritm\'etico m\'odulo $25$, $400$ y cascada local (Motor 2)}
+
+Como $5 \mid a$, existe un entero $k \in \Z$ tal que $a = 5k$. Sustituyendo $a = 5k$ en la identidad algebraica $(g - F)(g + F) = g^2 - F^2 = 16a^2$, obtenemos:
+\[
+(g - F)(g + F) = 16 (5k)^2 = 16 \cdot 25 k^2 = 25 \cdot (16k^2) = 400 k^2.
+\]
+En particular, $25 \mid (g - F)(g + F)$ (Motor 2) y de hecho $400 \mid (g^2 - F^2)$. M\'as a\'un, como $5 \nmid F$, los enteros $g - F$ y $g + F$ no pueden ser ambos divisibles por $5$: si $5 \mid (g - F)$ y $5 \mid (g + F)$, entonces $5$ dividir\'ia a su diferencia $(g + F) - (g - F) = 2F$, lo cual contradice $5 \nmid F$ al ser $\gcd(2, 5) = 1$. En consecuencia, la potencia completa $25 = 5^2$ debe dividir a exactamente uno de los dos factores:
+\[
+g \equiv F \pmod{25} \qquad \text{o} \qquad g \equiv -F \pmod{25}.
+\]
+Dentro de la Secci\'on 8.43 (\path{FORMAL_N3/Sistema153_8_43.lean}), este resultado se acopla directamente con los otros tres lemas locales del bloque:
+\begin{itemize}
+\item \texttt{ocho\_dvd\_a\_y\_cuatro\_dvd\_KA\_en\_153}: $F$ impar $\implies 8 \mid a$ y $4 \mid K_A$;
+\item \texttt{tres\_dvd\_a\_en\_153}: $3 \nmid F \land 3 \nmid g \implies 3 \mid a$;
+\item \texttt{cinco\_dvd\_a\_en\_153} (Teorema \#787): $5 \nmid F \land 5 \nmid g \implies 5 \mid a$;
+\item \texttt{siete\_dvd\_a\_en\_153}: $7 \nmid F \implies 7 \mid a$ (usando las tres ecuaciones acopladas).
+\end{itemize}
+Al ser $8, 3, 5, 7$ coprimos dos a dos, el m\'inimo com\'un m\'ultiplo $8 \cdot 3 \cdot 5 \cdot 7 = 840$ divide necesariamente a $a$, preparando la reducci\'on hacia la cu\'artica $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$.
+
+\section{Paso 4: Necesidad estricta de ambas hip\'otesis y testigo positivo (Motores 3 y 4)}
+
+Para verificar que ninguna de las dos hip\'otesis $5 \nmid g$ ni $5 \nmid F$ es redundante, exhibimos contraejemplos enteros exactos para cada omisi\'on:
+\begin{enumerate}
+\item \emph{Omisi\'on de $5 \nmid g$:} sea $(g, F, a) = (5, 3, 1)$. Se cumple $5^2 = 25 = 9 + 16 = 3^2 + 16 \cdot 1^2$ y $5 \nmid 3$, pero $5 \nmid 1$. M\'odulo $5$, esta soluci\'on corresponde a $0^2 \equiv 3^2 + 1^2 = 10 \equiv 0 \pmod 5$.
+\item \emph{Omisi\'on de $5 \nmid F$:} sea $(g, F, a) = (13, 5, 3)$. Se cumple $13^2 = 169 = 25 + 144 = 5^2 + 16 \cdot 3^2$ y $5 \nmid 13$, pero $5 \nmid 3$. M\'odulo $5$, esta soluci\'on corresponde a $3^2 \equiv 0^2 + 3^2 \pmod 5$.
+\end{enumerate}
+
+Por otra parte, para confirmar que el teorema no es vacuo, exhibimos el testigo positivo $(g, F, a) = (29, 21, 5)$:
+\[
+29^2 = 841, \qquad 21^2 + 16 \cdot 5^2 = 441 + 400 = 841,
+\]
+con $21 \equiv 1 \pmod 5$ ($5 \nmid 21$), $29 \equiv 4 \pmod 5$ ($5 \nmid 29$), $a = 5$ ($5 \mid a$), y $(29 - 21)(29 + 21) = 8 \cdot 50 = 400 = 25 \cdot 16$, confirmando $29 \equiv -21 \pmod{25}$ ($29 + 21 = 50 = 2 \cdot 25$).
+
+\section{Paso 5: Auditor\'ia exhaustiva de las $125$ ternas en $\mathbb{Z}/5\mathbb{Z}$}
+
+En SymPy se inspeccionaron las $5^3 = 125$ ternas $(\bar{g}, \bar{F}, \bar{a}) \in (\Z/5\Z)^3$. Exactamente $25$ satisfacen $\bar{g}^2 = \bar{F}^2 + 16\bar{a}^2$, clasificadas en cuatro familias disjuntas (Tabla~2).
+
+\begin{center}
+\tablacaption{Tabla 2: Partici\'on exacta de las $25$ soluciones de $\bar{g}^2 = \bar{F}^2 + 16\bar{a}^2$ en $(\Z/5\Z)^3$.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.0cm}rp{7.6cm}p{2.8cm}}
+\hline
+Familia en $(\Z/5\Z)^3$ & Cant. & Ternas $(\bar{g}, \bar{F}, \bar{a})$ & Testigo entero \\
+\hline
+Nula ($\bar{g}=\bar{F}=0$) & $1$ & $(0,0,0)$ & $(0, 0, 0)$ \\
+$\bar{g}=0$, $\bar{F},\bar{a}\ne 0$ & $8$ & $(0,1,2)$, $(0,1,3)$, $(0,2,1)$, $(0,2,4)$, $(0,3,1)$, $(0,3,4)$, $(0,4,2)$, $(0,4,3)$ & $(5, 3, 1)$ \\
+$\bar{F}=0$, $\bar{g},\bar{a}\ne 0$ & $8$ & $(1,0,1)$, $(1,0,4)$, $(2,0,2)$, $(2,0,3)$, $(3,0,2)$, $(3,0,3)$, $(4,0,1)$, $(4,0,4)$ & $(13, 5, 3)$ \\
+$\bar{g}\ne 0$, $\bar{F}\ne 0$ & $8$ & $(1,1,0)$, $(1,4,0)$, $(2,2,0)$, $(2,3,0)$, $(3,2,0)$, $(3,3,0)$, $(4,1,0)$, $(4,4,0)$ & $(29, 21, 5)$ \\
+\hline
+\textbf{Total} & \textbf{25} & Todas las soluciones en $(\Z/5\Z)^3$ & --- \\
+\hline
+\end{tabular}}
+\end{center}
+
+La suma $1 + 8 + 8 + 8 = 25$ agota la totalidad de soluciones en $\Z/5\Z$, confirmando visual y aritm\'eticamente que en la cuarta familia ($\bar{g} \ne 0$, $\bar{F} \ne 0$) el valor $\bar{a}$ es invariablemente $0$.
+
+Desde el punto de vista de conteo de puntos sobre curvas proyectivas en $\mathbb{F}_5$, la ecuaci\'on homog\'enea $g^2 - F^2 - a^2 = 0$ define una c\'onica proyectiva lisa $C \subset \mathbb{P}^2(\mathbb{F}_5)$, que posee exactamente $q + 1 = 6$ puntos proyectivos. Cada punto proyectivo aporta $q - 1 = 4$ soluciones afines no nulas, lo que explica el total exacto $1 + 6 \cdot 4 = 25$ de soluciones en $(\Z/5\Z)^3$:
+\begin{itemize}
+\item dos puntos proyectivos con $\bar{g} = 0$, a saber $[0 : 1 : 2]$ y $[0 : 1 : 3]$ ($2 \times 4 = 8$ soluciones afines);
+\item dos puntos proyectivos con $\bar{F} = 0$, a saber $[1 : 0 : 1]$ y $[1 : 0 : 4]$ ($2 \times 4 = 8$ soluciones afines);
+\item dos puntos proyectivos con $\bar{a} = 0$, a saber $[1 : 1 : 0]$ y $[1 : 4 : 0]$ ($2 \times 4 = 8$ soluciones afines).
+\end{itemize}
+Los seis puntos proyectivos de $C(\mathbb{F}_5)$ se reparten as\'i por completo sobre los tres ejes coordenados $\bar{g} = 0$, $\bar{F} = 0$ y $\bar{a} = 0$; en consecuencia, la c\'onica no contiene ning\'un punto con las tres coordenadas simult\'aneamente no nulas en $\mathbb{F}_5$.
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal consta de los m\'odulos \path{Teorema787CincoDvdA.lean} (extracto puro de \path{cinco_dvd_a_en_153}) y \path{Teorema787CincoDvdAVerificado.lean} (Motores 1--4 y Teorema Maestro), compilados en serie con Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide}).
+
+\begin{center}
+\tablacaption{Tabla 3: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.8cm}p{3.8cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_787_cinco_dvd_a_en_153} & Paso 2: Teorema \#787 (\texttt{cinco\_dvd\_a\_en\_153}) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor1_cuadrados_no_nulos_mod5} & Paso 1: clasificaci\'on en $\Z/5\Z$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor2_congruencia_mod25} & Paso 3: refuerzo $25 \mid (g - F)(g + F)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor3_necesidad_hipotesis} & Paso 4: necesidad de $5 \nmid g$ y $5 \nmid F$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_testigo_positivo_no_trivial} & Paso 4: testigo positivo $(29, 21, 5)$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_787} & Conjunci\'on maestra certificada & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrado y certificado en Lean 4.36.0 + Mathlib y SymPy el Teorema \#787 (\texttt{cinco\_dvd\_a\_en\_153}). El cierre completo de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera de este teorema individual.
+
+\end{document}

@@ -1,0 +1,12 @@
+[2026-12-29] Compilación Lean 4.36.0 + Mathlib (LEAN_NUM_THREADS=1, -j 1)
+Comando 1: lean -j 1 -o /tmp/t787_build/Teorema787CincoDvdA.olean Teorema787CincoDvdA.lean
+T787_EXIT_1=0
+
+Comando 2: lean -j 1 -o /tmp/t787_build/Teorema787CincoDvdAVerificado.olean Teorema787CincoDvdAVerificado.lean
+'MILO.Teorema787.teorema_787_cinco_dvd_a_en_153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema787.motor1_cuadrados_no_nulos_mod5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema787.motor2_congruencia_mod25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema787.motor3_necesidad_hipotesis' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema787.motor4_testigo_positivo_no_trivial' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema787.teorema_maestro_787' depends on axioms: [propext, Classical.choice, Quot.sound]
+T787_EXIT_2=0

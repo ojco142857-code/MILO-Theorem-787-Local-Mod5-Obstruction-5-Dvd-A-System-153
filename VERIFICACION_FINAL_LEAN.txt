@@ -1,0 +1,26 @@
+VERIFICACIÓN FORMAL FINAL EN LEAN 4.36.0 — TEOREMA #787 DE MILO (cinco_dvd_a_en_153)
+======================================================================================
+Fecha local (Honda, Tolima): 2026-12-29
+Toolchain: leanprover/lean4:v4.36.0 + Mathlib (imports focalizados)
+Fuente original: FORMAL_N3/Sistema153_8_43.lean (líneas 148–159)
+Compilación en serie: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS=0
+
+Resultados de compilación:
+- Teorema787CincoDvdA.lean            -> EXIT_CODE_1 = 0
+- Teorema787CincoDvdAVerificado.lean  -> EXIT_CODE_2 = 0
+- Conteo de `sorry`: 0
+- Conteo de `sorryAx`: 0
+- Uso de `native_decide`: 0
+
+Auditoría `#print axioms`:
+- 'MILO.Teorema787.teorema_787_cinco_dvd_a_en_153' depends on axioms: [propext, Classical.choice, Quot.sound]
+- 'MILO.Teorema787.motor1_cuadrados_no_nulos_mod5' depends on axioms: [propext, Classical.choice, Quot.sound]
+- 'MILO.Teorema787.motor2_congruencia_mod25' depends on axioms: [propext, Classical.choice, Quot.sound]
+- 'MILO.Teorema787.motor3_necesidad_hipotesis' depends on axioms: [propext, Quot.sound]
+- 'MILO.Teorema787.motor4_testigo_positivo_no_trivial' depends on axioms: [propext, Quot.sound]
+- 'MILO.Teorema787.teorema_maestro_787' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Auditoría independiente SymPy:
+- 125 ternas en (Z/5Z)^3 inspeccionadas: 25 soluciones de g^2 = F^2 + 16*a^2 (1 + 8 + 8 + 8)
+- Todas las 8 soluciones con g ≠ 0 y F ≠ 0 satisfacen a = 0
+- Contraejemplos exactos: (5, 3, 1) y (13, 5, 3); testigo positivo: (29, 21, 5) (SYMPY_ALL_OK)
